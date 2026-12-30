@@ -1,0 +1,73 @@
+name: Build and release macOS app
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            os: macos-latest
+          - arch: x64
+            os: macos-15-intel
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build app and DMG
+        run: bash scripts/build-mac.sh
+      - name: Name the DMG
+        run: mv "dist/Nawaz Board.dmg" "dist/Nawaz-Board-${{ matrix.arch }}.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nawaz-Board-${{ matrix.arch }}
+          path: dist/Nawaz-Board-${{ matrix.arch }}.dmg
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: ver
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Nawaz Board ${{ steps.ver.outputs.version }}
+          generate_release_notes: true
+          body: |
+            ## Download
+
+            - Apple Silicon Mac (M1, M2, M3, M4): `Nawaz-Board-arm64.dmg`
+            - Intel Mac: `Nawaz-Board-x64.dmg`
+
+            ## Install
+
+            1. Open the DMG file.
+            2. Drag **Nawaz Board** to the **Applications** folder.
+            3. Open the app from Applications.
+
+            The app is not notarized by Apple, so macOS blocks it the first time.
+            Right-click the app (or Control-click), click **Open**, then click **Open** again.
+            Or open Terminal and run:
+
+            ```bash
+            xattr -dr com.apple.quarantine "/Applications/Nawaz Board.app"
+            ```
+          files: artifacts/*.dmg
