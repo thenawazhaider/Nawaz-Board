@@ -2,6 +2,8 @@
 
 A fast desktop video caption editor for macOS. Load a video and an SRT file, work on the captions on a timeline, and keep the changes you frame.
 
+[![Download for Mac](https://img.shields.io/badge/Download_for_Mac-v0.1.0-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/thenawazhaider/Nawaz-Board/releases/latest)
+
 ![Nawaz Board](preview-dark.png)
 
 ## Features
@@ -17,29 +19,38 @@ A fast desktop video caption editor for macOS. Load a video and an SRT file, wor
 - Dark theme and light theme.
 - Copy selected captions. See words per minute (WPM) for each caption.
 
-## Download for macOS
+## Download
 
-Go to the [Releases](../../releases) page and download the file for your Mac:
+Click the button at the top of this page, or click the file for your Mac:
 
-| Your Mac | File |
-| --- | --- |
-| Apple Silicon (M1, M2, M3, M4) | `Nawaz-Board-arm64.dmg` |
-| Intel | `Nawaz-Board-x64.dmg` |
+- **Apple Silicon Mac** (M1, M2, M3, M4): [Download Nawaz-Board-arm64.dmg](https://github.com/thenawazhaider/Nawaz-Board/releases/latest/download/Nawaz-Board-arm64.dmg)
+- **Intel Mac**: [Download Nawaz-Board-x64.dmg](https://github.com/thenawazhaider/Nawaz-Board/releases/latest/download/Nawaz-Board-x64.dmg)
 
-### Install
+Not sure which Mac you have? Click the Apple menu, then **About This Mac**. If you see **Chip: Apple M…**, use the Apple Silicon file. If you see **Processor: Intel**, use the Intel file.
 
-1. Open the DMG file.
+## Install
+
+1. Open the DMG file you downloaded.
 2. Drag **Nawaz Board** to the **Applications** folder.
-3. Open the app from Applications.
-
-The app is not notarized by Apple, so macOS blocks it the first time. To open it:
-
-- Right-click the app (or Control-click), click **Open**, then click **Open** again.
-- Or open Terminal and run:
+3. Open **Terminal** (press `Cmd + Space`, type `Terminal`, press Enter) and paste this line, then press Enter:
 
 ```bash
 xattr -dr com.apple.quarantine "/Applications/Nawaz Board.app"
 ```
+
+4. Open **Nawaz Board** from your Applications folder.
+
+Step 3 clears the "unidentified developer" block one time. The app is not signed by Apple, so macOS blocks it without this step. If you do not want to use Terminal, try to open the app, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
+
+### Fast install (one Terminal line)
+
+This downloads, installs, and opens the app for Apple Silicon Macs:
+
+```bash
+curl -fsSL -o ~/Downloads/Nawaz-Board.dmg https://github.com/thenawazhaider/Nawaz-Board/releases/latest/download/Nawaz-Board-arm64.dmg && hdiutil attach -nobrowse -quiet ~/Downloads/Nawaz-Board.dmg && cp -R "/Volumes/Nawaz Board/Nawaz Board.app" /Applications/ && hdiutil detach -quiet "/Volumes/Nawaz Board" && xattr -dr com.apple.quarantine "/Applications/Nawaz Board.app" && open "/Applications/Nawaz Board.app"
+```
+
+For an Intel Mac, change `arm64` to `x64` in the line.
 
 Your notes and framed captions are saved in:
 
