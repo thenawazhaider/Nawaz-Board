@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nawaz Board</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-logo" src="/logo-white.png" alt="Nawaz" draggable="false">
+    <span class="brand-tag">Board</span>
+  </div>
+
+  <div class="top-actions">
+    <button id="btn-import" class="btn">Import video + SRT</button>
+    <button id="btn-theme" class="btn btn-icon" aria-label="Switch theme" title="Switch theme">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.2"></circle>
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main class="work">
+  <section class="stage">
+    <div class="player" id="player">
+      <video id="video" playsinline></video>
+      <div class="empty" id="empty-stage">
+        <div class="empty-inner">
+          <h1>Drop a video and SRT together</h1>
+          <p class="hint">Or click Import video + SRT.</p>
+        </div>
+      </div>
+      <div class="caption-overlay" id="overlay" aria-live="polite"></div>
+    </div>
+
+    <div class="transport">
+      <button id="btn-play" class="btn btn-play" disabled>
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.4 1.4 10 6l-7.6 4.6z"></path></svg>
+        <span>Play</span>
+      </button>
+      <span class="time" id="time">00:00:00.000 <span class="dim">/</span> 00:00:00.000</span>
+      <div class="spacer"></div>
+      <label class="field" for="cap-size">
+        <span>Caption size</span>
+        <input id="cap-size" type="range" min="14" max="64" value="30">
+      </label>
+    </div>
+  </section>
+
+  <aside class="inspector">
+    <div class="inspector-head">
+      <h2>Captions</h2>
+      <span class="count" id="cue-count">0</span>
+    </div>
+
+    <div class="inspector-tools">
+      <button id="btn-combine" class="btn btn-sm" disabled>Frame</button>
+      <button id="btn-copy" class="btn btn-sm" disabled>Copy</button>
+    </div>
+
+    <div class="cue-list" id="cue-list"></div>
+
+    <div class="inspector-foot">
+      <div class="notes-head">
+        <span class="label">Notes</span>
+        <span class="notes-state" id="notes-state">Saved</span>
+      </div>
+      <textarea id="notes" spellcheck="false" disabled placeholder="Select one caption to write a note."></textarea>
+    </div>
+  </aside>
+</main>
+
+<section class="timeline-wrap">
+  <div class="timeline-head">
+    <span class="label">Timeline</span>
+    <div class="spacer"></div>
+    <span class="meta" id="sel-meta"></span>
+  </div>
+
+  <div class="timeline" id="timeline">
+    <div class="timeline-inner" id="timeline-inner">
+      <div class="ruler" id="ruler"></div>
+      <div class="track track-video"><div class="clip" id="video-clip"><span>No video</span></div></div>
+      <div class="track track-captions" id="caption-track"></div>
+      <div class="playhead" id="playhead"><div class="playhead-grip" id="playhead-grip" title="Drag to move the playhead"></div></div>
+    </div>
+    <div class="scrub-tip" id="scrub-tip"></div>
+  </div>
+
+  <div class="zoom-bar" id="zoom-bar">
+    <div class="zoom-track" id="zoom-track">
+      <div class="zoom-thumb" id="zoom-thumb">
+        <div class="zoom-handle left" data-side="left"></div>
+        <div class="zoom-handle right" data-side="right"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="drop-veil" id="drop-veil"><div>Drop to load</div></div>
+
+<input type="file" id="file-import" accept="video/*,.mp4,.mov,.m4v,.webm,.mkv,.srt,.vtt,.txt" multiple hidden>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
