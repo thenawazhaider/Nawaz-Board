@@ -23,8 +23,7 @@ A fast desktop video caption editor for macOS. Load a video and an SRT file, wor
 
 Click the button at the top of this page, or click the file for your Mac:
 
-- **Apple Silicon Mac** (M1, M2, M3, M4): [Download Nawaz-Board-arm64.dmg](https://github.com/thenawazhaider/Nawaz-Board/releases/latest/download/Nawaz-Board-arm64.dmg)
-- **Intel Mac**: [Download Nawaz-Board-x64.dmg](https://github.com/thenawazhaider/Nawaz-Board/releases/latest/download/Nawaz-Board-x64.dmg)
+- **Apple Silicon Mac** (M1, M2, M3, M4): [Download Nawaz-Board-arm64.dmg](https://f.io/JrnXwnzJ)
 
 Not sure which Mac you have? Click the Apple menu, then **About This Mac**. If you see **Chip: Apple M…**, use the Apple Silicon file. If you see **Processor: Intel**, use the Intel file.
 
